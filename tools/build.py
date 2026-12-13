@@ -12,9 +12,6 @@ SUB = "(Neft va gaz kimyosi fani misolida)"
 AUTHORS = [
     "Fozilov Sadriddin Fayzulloyevich",
     "Fayzulloyeva Sadoqat Furqat qizi",
-    "Hamidov Bosit Nabiyevich",
-    "Saydaxmedov Shamshiddinxo‘ja Muxtorovich",
-    "Mavlanov Boboxon Arashevich",
 ]
 YEAR = "2026"
 
