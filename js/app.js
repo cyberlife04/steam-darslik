@@ -37,7 +37,7 @@
   }
   const norm = s => toLatin(s.toLowerCase()).replace(/[‘’'`ʻʼ]/g, '').replace(/\s+/g, ' ');
 
-  let script = store.get('script', 'cyr');
+  let script = store.get('yozuv', 'lat');
   const orig = new WeakMap();
   function applyScript(root) {
     const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
@@ -51,7 +51,7 @@
     }
   }
   function setScript(v) {
-    script = v; store.set('script', v);
+    script = v; store.set('yozuv', v);
     $('#scrBtn').textContent = v === 'lat' ? 'Кир' : 'Lot';
     $('#scrBtn').title = v === 'lat' ? 'Kirill yozuviga o‘tish' : 'Lotin yozuviga o‘tish';
     applyScript(document.body);
@@ -60,7 +60,7 @@
   /* ---------- Mundarija ---------- */
   const tocEl = $('#tocList');
   tocEl.innerHTML = BOOK.map(c =>
-    `<a href="#${c.id}" data-id="${c.id}">${c.label ? `<small>${esc(c.label)}</small>` : ''}${esc(c.title)}</a>` +
+    `<a href="#${c.id}" data-id="${c.id}">${c.label ? `<small>${esc(c.id === 'steam' ? 'STEAM' : c.label.split('–')[0])}</small>` : ''}${esc(c.title)}</a>` +
     (c.secs.length ? `<div class="secs" data-for="${c.id}">${c.secs.map(s => `<a href="#${s.id}">${esc(s.title)}</a>`).join('')}</div>` : '')
   ).join('');
   const secOwner = {};

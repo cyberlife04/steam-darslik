@@ -24,13 +24,19 @@ n_sec = sum(len(p['secs']) for p in parts)
 n_img = len(set(re.findall(r'src="img/([^"]+)"', ''.join(p['html'] for p in parts))))
 n_tab = sum(p['html'].count('<table') for p in parts)
 n_quiz = sum(p['html'].count('<fieldset>') for p in parts)
-n_task = sum(p['html'].count('class="task"') for p in parts)
+n_task = sum(p['html'].count('class="task ') for p in parts)
 words = sum(len(re.sub(r'<[^>]+>', ' ', p['html']).split()) for p in parts)
 
+def card(p):
+    num = p['label'].split('–')[0] if p['label'] and p['label'] != 'Методика' else ('STEAM' if p['id'] == 'steam' else '')
+    cls = ' hl' if p['id'] == 'steam' else ''
+    cnt = f'<small>{len(p["secs"])} ta mavzu</small>' if p['secs'] else ''
+    return f'<a class="card{cls}" href="#{p["id"]}"><i>{html.escape(num)}</i><span>{html.escape(p["title"])}</span>{cnt}</a>'
+cards = ''.join(card(p) for p in parts)
 sections = '\n'.join(f'<section class="ch" id="c-{p["id"]}" hidden>\n{p["html"]}\n</section>' for p in parts)
 e = html.escape
 
-COVER_SVG = '''<svg viewBox="0 0 600 640" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Rektifikatsiya kolonnasi, alanga va benzol halqasi">
+COVER_SVG = '''<svg viewBox="0 0 600 640" preserveAspectRatio="xMidYMin slice" role="img" aria-label="Rektifikatsiya kolonnasi, alanga va benzol halqasi">
 <defs>
 <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a2f2e"/><stop offset="1" stop-color="#114846"/></linearGradient>
 <linearGradient id="steel" x1="0" x2="1"><stop offset="0" stop-color="#cfd9d7"/><stop offset=".55" stop-color="#f4f7f6"/><stop offset="1" stop-color="#9fb0ad"/></linearGradient>
@@ -117,16 +123,38 @@ page = f'''<!DOCTYPE html>
 <div class="scrim"></div>
 <main>
 <div data-view="cover">
-  <div class="cover">
-    <div class="art">{COVER_SVG}</div>
-    <div class="txt">
-      <div class="kind">Elektron darslik</div>
-      <h1>{e(TITLE)}<em>{e(SUB)}</em></h1>
-      <div><div class="meta">Mualliflar</div><ul>{authors_li}</ul></div>
-      <div class="btns"><button class="btn" id="startBtn">O‘qishni boshlash</button><a class="btn o" href="#about" style="display:inline-flex;align-items:center;color:#fff;text-decoration:none">Dastur haqida</a></div>
-      <div class="meta">{YEAR}</div>
+  <section class="hero">
+    <div class="htxt">
+      <div class="kind">Elektron darslik · Oliy ta’lim muassasalari uchun</div>
+      <h1>{e(TITLE)}</h1>
+      <p class="sub">{e(SUB)}</p>
+      <div class="auth"><div class="meta">Mualliflar</div><ul>{authors_li}</ul></div>
+      <div class="btns"><button class="btn" id="startBtn">O‘qishni boshlash</button><a class="btn o" href="#steam">STEAM metodikasi</a><a class="btn o" href="#about">Dastur haqida</a></div>
     </div>
-  </div>
+    <div class="art">{COVER_SVG}</div>
+  </section>
+  <section class="nums">
+    <div><b>{n_ch}</b><span>bob</span></div>
+    <div><b>{n_sec}</b><span>mavzu</span></div>
+    <div><b>{n_img}</b><span>formula va rasm</span></div>
+    <div><b>{n_task}</b><span>STEAM topshirig‘i</span></div>
+    <div><b>{n_quiz}</b><span>test savoli</span></div>
+  </section>
+  <section class="steamband">
+    <h2>Har bir bobda STEAM bo‘limi</h2>
+    <div class="letters">
+      <div class="L-S"><b>S</b><span>Tabiiy fanlar</span><small>Kimyoviy qonuniyatlar va xossalarni qiyoslash</small></div>
+      <div class="L-T"><b>T</b><span>Texnologiya</span><small>Simulyatsiya, raqamli vositalar va jarayonlar</small></div>
+      <div class="L-E"><b>E</b><span>Muhandislik</span><small>Qurilma va texnologik sxemalarni loyihalash</small></div>
+      <div class="L-A"><b>A</b><span>San’at va dizayn</span><small>Infografika, model va taqdimot</small></div>
+      <div class="L-M"><b>M</b><span>Matematika</span><small>Hisob‑kitob, grafik va statistik baholash</small></div>
+    </div>
+  </section>
+  <section class="chgrid">
+    <h2>Mundarija</h2>
+    <div class="cards">{cards}</div>
+  </section>
+  <footer class="cfoot">© {YEAR} {e(', '.join(AUTHORS))}</footer>
 </div>
 
 <div class="page about" data-view="about" hidden data-keep>

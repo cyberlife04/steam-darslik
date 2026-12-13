@@ -15,7 +15,7 @@ def intro_part():
         body.append(f'<h3 id="{sid}">{e(title)}</h3>')
         body += [f'<p>{e(p)}</p>' for p in paras]
     body.insert(0, '<div class="steam-flag">' + ''.join(
-        f'<span><b>{L}</b>{e(name.split(" (")[0])}</span>' for _, L, name in LETTERS) + '</div>')
+        f'<span class="L-{L}"><b>{L}</b>{e(name.split(" (")[0])}</span>' for _, L, name in LETTERS) + '</div>')
     return {'id': 'steam', 'label': 'Методика', 'title': INTRO_TITLE, 'html': '\n'.join(body), 'secs': secs}
 
 
@@ -25,7 +25,7 @@ def chapter_block(n):
     h = [f'<div class="steam"><h3 id="{sid}">{n}.S–§. STEAM бўлими</h3>',
          '<h4>STEAM топшириқлари</h4><div class="tasks">']
     for k, L, name in LETTERS:
-        h.append(f'<div class="task"><b>{L}</b><div><small>{e(name)}</small>{e(d[k])}</div></div>')
+        h.append(f'<div class="task L-{L}"><b>{L}</b><div><small>{e(name)}</small>{e(d[k])}</div></div>')
     h.append('</div>')
     h.append(f'<h4>Мини лойиҳа</h4><p class="proj">{e(d["proj"])}</p>')
     h.append('<h4>Қиёсий таҳлил</h4><div class="scroll"><table class="tb cmp"><tr><td>Жиҳат</td><td>Анъанавий ёндашув</td><td>Хорижий тажриба (намуна)</td><td>STEAM ёндашуви</td></tr>')
