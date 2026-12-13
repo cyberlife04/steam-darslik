@@ -189,11 +189,35 @@
     show(chId, b.dataset.go);
   });
 
+  /* ---------- O'z-o'zini tekshirish testlari ---------- */
+  document.addEventListener('submit', e => {
+    const f = e.target.closest('form.quiz');
+    if (!f) return;
+    e.preventDefault();
+    const sets = $$('fieldset', f);
+    let ok = 0;
+    sets.forEach(fs => {
+      $$('label', fs).forEach(l => l.classList.remove('ok', 'bad'));
+      const pick = $('input:checked', fs);
+      const right = $('input[data-ok]', fs);
+      right.closest('label').classList.add('ok');
+      if (pick === right) ok++;
+      else if (pick) pick.closest('label').classList.add('bad');
+    });
+    $('.qres', f).textContent = `Натижа: ${ok} / ${sets.length}`;
+  });
+  document.addEventListener('reset', e => {
+    const f = e.target.closest('form.quiz');
+    if (!f) return;
+    $$('label', f).forEach(l => l.classList.remove('ok', 'bad'));
+    $('.qres', f).textContent = '';
+  });
+
   /* ---------- O'qish jarayoni ---------- */
   const bar = $('.prog');
   addEventListener('scroll', () => {
     const h = document.documentElement.scrollHeight - innerHeight;
-    bar.style.width = (current.startsWith('bob') || ['kirish', 'suzboshi', 'adabiyotlar'].includes(current)) && h > 0 ? (scrollY / h * 100) + '%' : '0';
+    bar.style.width = (current.startsWith('bob') || ['kirish', 'suzboshi', 'adabiyotlar', 'steam'].includes(current)) && h > 0 ? (scrollY / h * 100) + '%' : '0';
   }, { passive: true });
   addEventListener('keydown', e => {
     if (e.target.closest('input')) return;

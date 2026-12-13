@@ -3,6 +3,9 @@ import json, html, os, sys, re
 
 OUT = sys.argv[1]
 parts = json.load(open(os.path.join(OUT, 'parts.json'), encoding='utf-8'))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import steam_build
+parts = steam_build.apply(parts)
 
 TITLE = "Oliy ta’lim muassasalarida komparativistik yondashuv asosida talabalarda STEAM kompetensiyalarini rivojlantirish metodikasi"
 SUB = "(Neft va gaz kimyosi fani misolida)"
@@ -20,6 +23,8 @@ n_ch = sum(1 for p in parts if p['id'].startswith('bob'))
 n_sec = sum(len(p['secs']) for p in parts)
 n_img = len(set(re.findall(r'src="img/([^"]+)"', ''.join(p['html'] for p in parts))))
 n_tab = sum(p['html'].count('<table') for p in parts)
+n_quiz = sum(p['html'].count('<fieldset>') for p in parts)
+n_task = sum(p['html'].count('class="task"') for p in parts)
 words = sum(len(re.sub(r'<[^>]+>', ' ', p['html']).split()) for p in parts)
 
 sections = '\n'.join(f'<section class="ch" id="c-{p["id"]}" hidden>\n{p["html"]}\n</section>' for p in parts)
@@ -126,15 +131,17 @@ page = f'''<!DOCTYPE html>
 
 <div class="page about" data-view="about" hidden data-keep>
   <h1>Dastur haqida</h1>
-  <p>“{e(TITLE)} {e(SUB)}” elektron darsligi oliy ta’lim muassasalari talabalari uchun mo‘ljallangan. Darslik neft va gaz kimyosi fanining nazariy asoslarini, neft va gazning kimyoviy tarkibi, fizik‑kimyoviy xossalari, qayta ishlash jarayonlari va ekologik masalalarini o‘z ichiga oladi hamda fanni STEAM yondashuvi asosida o‘qitish uchun o‘quv manbasi bo‘lib xizmat qiladi.</p>
+  <p>“{e(TITLE)} {e(SUB)}” elektron darsligi oliy ta’lim muassasalari talabalari uchun mo‘ljallangan. Darslik neft va gaz kimyosi fanining nazariy asoslarini, neft va gazning kimyoviy tarkibi, fizik‑kimyoviy xossalari, qayta ishlash jarayonlari va ekologik masalalarini o‘z ichiga oladi Kitob boshida komparativistik yondashuv va STEAM metodikasi bayon qilingan, har bir bob oxirida esa STEAM bo‘limi berilgan: beshta yo‘nalish (S, T, E, A, M) bo‘yicha topshiriqlar, mini loyiha, xorijiy tajriba bilan qiyosiy jadval va o‘z‑o‘zini tekshirish testi.</p>
   <div class="stats">
     <div><b>{n_ch}</b><span>bob</span></div>
     <div><b>{n_sec}</b><span>mavzu (paragraf)</span></div>
     <div><b>{n_img}</b><span>formula va rasm</span></div>
     <div><b>{n_tab}</b><span>jadval</span></div>
+    <div><b>{n_task}</b><span>STEAM topshirig‘i</span></div>
+    <div><b>{n_quiz}</b><span>test savoli</span></div>
   </div>
   <h2>Imkoniyatlar</h2>
-  <p>Boblar va paragraflar bo‘yicha interaktiv mundarija; butun matn bo‘yicha tezkor qidiruv (kirill yoki lotin yozuvida yozilgan so‘rov bilan); matnni kirill va lotin yozuvida ko‘rsatish; shrift o‘lchamini sozlash; o‘qishni to‘xtagan joydan davom ettirish; kompyuter, planshet va telefon ekranlariga moslashuvchan dizayn; yorug‘ va qorong‘i rejim. Klaviatura: ← va → boblar orasida o‘tish, / qidiruv.</p>
+  <p>Boblar va paragraflar bo‘yicha interaktiv mundarija; har bir bob uchun STEAM topshiriqlari, mini loyiha, qiyosiy tahlil jadvali va natijasi darhol ko‘rsatiladigan interaktiv test; butun matn bo‘yicha tezkor qidiruv (kirill yoki lotin yozuvida yozilgan so‘rov bilan); matnni kirill va lotin yozuvida ko‘rsatish; shrift o‘lchamini sozlash; o‘qishni to‘xtagan joydan davom ettirish; kompyuter, planshet va telefon ekranlariga moslashuvchan dizayn; yorug‘ va qorong‘i rejim. Klaviatura: ← va → boblar orasida o‘tish, / qidiruv.</p>
   <h2>Ma’lumotlar</h2>
   <dl>
     <dt>Nomi</dt><dd>{e(TITLE)} {e(SUB)}</dd>
