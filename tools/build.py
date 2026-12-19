@@ -10,8 +10,8 @@ parts = steam_build.apply(parts)
 TITLE = "Oliy ta’lim muassasalarida komparativistik yondashuv asosida talabalarda STEAM kompetensiyalarini rivojlantirish metodikasi"
 SUB = "(Neft va gaz kimyosi fani misolida)"
 AUTHORS = [
-    "Fozilov Sadriddin Fayzulloyevich",
     "Fayzulloyeva Sadoqat Furqat qizi",
+    "Fozilov Sadriddin Fayzulloyevich",
 ]
 YEAR = "2026"
 
